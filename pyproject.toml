@@ -1,0 +1,42 @@
+[project]
+name = "icp-lookup"
+version = "0.1.0"
+description = "Typed ICP → leads lookup via Apify Google SERP"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "jake-apify-tools",
+    "pydantic>=2.0",
+    # 1.87.0 is the verified runtime. The 2.x contract has
+    # not been validated against this package's Agent definitions.
+    "pydantic-ai==1.87.0",
+    # 3.x removed ActorClient.call(timeout_secs=...), which this package uses.
+    "apify-client==2.5.0",
+    "tenacity>=8.2",
+    "typer>=0.12",
+    "structlog>=24.1",
+    "python-dotenv>=1.0",
+]
+
+[tool.uv.sources]
+jake-apify-tools = { path = "../../Projects/apify-tools", editable = true }
+
+[project.scripts]
+icp-find = "icp_lookup.cli:app"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["icp_lookup"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
