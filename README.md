@@ -8,11 +8,7 @@ It also provides a bounded, one-session GTM company-and-person research pipeline
 
 ## Pipeline
 
-```
-  natural language               typed ICP             SERP results          ranked leads
-  "VPs of HR at F1000"  ──[Kimi K3]─▶  ICP   ──[Apify]─▶  list[Lead]  ──[Gemini Flash]─▶  list[ScoredLead]
-                          parse_icp        find_leads               score_leads
-```
+![ICP Lookup 3-stage pipeline and scored leads output](docs/images/pipeline.svg)
 
 Three stages, each independently usable:
 

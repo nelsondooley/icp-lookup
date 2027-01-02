@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 380" role="img" aria-label="ICP Lookup 3-stage pipeline and scored leads output">
+  <rect width="840" height="380" fill="#0f172a" rx="10"/>
+
+  <!-- Top Pipeline Stages -->
+  <text x="28" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#94a3b8">THREE-STAGE TYPED PIPELINE</text>
+
+  <!-- Stage 0: Input -->
+  <rect x="28" y="50" width="166" height="82" rx="8" fill="#1e293b" stroke="#475569"/>
+  <text x="42" y="72" font-family="ui-monospace, monospace" font-size="10" fill="#94a3b8">PLAIN ENGLISH</text>
+  <text x="42" y="94" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">"VPs of HR at</text>
+  <text x="42" y="112" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Fortune 1000"</text>
+
+  <path d="M196 91 H224" stroke="#ff8a4c" stroke-width="2"/>
+  <polygon points="222,85 232,91 222,97" fill="#ff8a4c"/>
+
+  <!-- Stage 1: parse_icp -->
+  <rect x="234" y="50" width="176" height="82" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+  <text x="248" y="72" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#38bdf8">1. parse_icp</text>
+  <text x="248" y="93" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#f8fafc">PydanticAI · Kimi K3</text>
+  <text x="248" y="113" font-family="ui-monospace, monospace" font-size="10" fill="#94a3b8">→ validated ICP schema</text>
+
+  <path d="M412 91 H440" stroke="#ff8a4c" stroke-width="2"/>
+  <polygon points="438,85 448,91 438,97" fill="#ff8a4c"/>
+
+  <!-- Stage 2: find_leads -->
+  <rect x="450" y="50" width="168" height="82" rx="8" fill="#1e293b" stroke="#a78bfa"/>
+  <text x="464" y="72" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#a78bfa">2. find_leads</text>
+  <text x="464" y="93" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#f8fafc">Apify Google SERP</text>
+  <text x="464" y="113" font-family="ui-monospace, monospace" font-size="10" fill="#94a3b8">→ list[Lead] + provenance</text>
+
+  <path d="M620 91 H648" stroke="#ff8a4c" stroke-width="2"/>
+  <polygon points="646,85 656,91 646,97" fill="#ff8a4c"/>
+
+  <!-- Stage 3: score_leads -->
+  <rect x="658" y="50" width="154" height="82" rx="8" fill="#1e293b" stroke="#10b981"/>
+  <text x="672" y="72" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#34d399">3. score_leads</text>
+  <text x="672" y="93" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#f8fafc">GPT-4.1 Mini</text>
+  <text x="672" y="113" font-family="ui-monospace, monospace" font-size="10" fill="#94a3b8">→ list[ScoredLead]</text>
+
+  <!-- Output Table Preview -->
+  <rect x="28" y="154" width="784" height="202" rx="8" fill="#131c2e" stroke="#26334d"/>
+  <text x="46" y="180" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#94a3b8">RANKED OUTPUT · EVIDENCE-CHECKED CURRENT ROLES</text>
+  <line x1="46" y1="192" x2="794" y2="192" stroke="#26334d"/>
+
+  <!-- Row 1 -->
+  <text x="46" y="220" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">VP of Human Resources · Acme Logistics (F1000)</text>
+  <text x="46" y="238" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">is_current: yes · snippet confirms active tenure (2023–present)</text>
+  <rect x="608" y="214" width="128" height="12" rx="6" fill="#1e293b"/>
+  <rect x="608" y="214" width="120" height="12" rx="6" fill="#10b981"/>
+  <text x="748" y="224" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#34d399">0.94</text>
+
+  <!-- Row 2 -->
+  <text x="46" y="274" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Chief People Officer · NorthStar Manufacturing (F1000)</text>
+  <text x="46" y="292" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">is_current: yes · title expanded via C-suite synonym mapping</text>
+  <rect x="608" y="268" width="128" height="12" rx="6" fill="#1e293b"/>
+  <rect x="608" y="268" width="110" height="12" rx="6" fill="#38bdf8"/>
+  <text x="748" y="278" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#38bdf8">0.86</text>
+
+  <!-- Row 3 (rejected) -->
+  <text x="46" y="326" font-family="-apple-system, sans-serif" font-size="13" font-weight="600" fill="#64748b">Former VP of HR · Left company in 2022</text>
+  <text x="46" y="343" font-family="ui-monospace, monospace" font-size="10.5" fill="#f87171">is_current: no · filtered out by --min-confidence 0.7</text>
+  <rect x="608" y="320" width="128" height="12" rx="6" fill="#1e293b"/>
+  <rect x="608" y="320" width="32" height="12" rx="6" fill="#ef4444"/>
+  <text x="748" y="330" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#f87171">0.25</text>
+</svg>
